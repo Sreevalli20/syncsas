@@ -97,17 +97,12 @@ npm run client   # UI on http://localhost:5173 (proxies /api → :5000)
 Or run both together: `npm run dev` (requires `npm install` at the root first
 for `concurrently`).
 
-Open http://localhost:5173 and **register a new account** — or use the demo
-account below.
+Open http://localhost:5173 and **register a new account** — registration takes
+seconds and works immediately with the built-in storage.
 
-### Demo account
-
-After first run, you can register instantly, or log in with:
-
-- Email: `demo@syncflow.app`
-- Password: `demo123`
-
-*(Only present if a user with that email was created — otherwise register freely.)*
+> **Note on the demo account:** a `demo@syncflow.app` / `demo123` account may
+> exist in a previously-used local data directory. On a fresh clone, simply
+> register your own account — no setup is required.
 
 ### Production build
 
@@ -124,7 +119,7 @@ Copy `.env.example` → `server/.env` (or set in your host's dashboard):
 |---|---|---|
 | `PORT` | `5000` | API port |
 | `NODE_ENV` | `development` | `production` enables stricter CORS + static serving |
-| `JWT_SECRET` | dev fallback | **Set a strong random secret in production** |
+| `JWT_SECRET` | auto-generated | **Required in production.** Leave empty locally — the dev server generates a strong random secret at startup. Generate one with `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"` |
 | `JWT_EXPIRES_IN` | `7d` | Token lifetime |
 | `MONGODB_URI` | empty | MongoDB URI. Empty → JSON file store |
 | `CLIENT_URL` | `http://localhost:5173` | Allowed CORS origin in production |
@@ -205,8 +200,14 @@ npm test        # node:test + supertest — 15 tests covering auth, CRUD,
 
 ## Screenshots
 
-> Add screenshots of the dashboard, tasks page, and AI assistant to
-> `screenshots/` and embed them here.
+![Login](screenshots/01-login.png)
+![Dashboard](screenshots/02-dashboard.png)
+![Tasks](screenshots/03-tasks.png)
+![AI Assistant](screenshots/04-assistant.png)
+![AI Daily Plan](screenshots/05-assistant-plan.png)
+![Categories](screenshots/06-categories.png)
+![Dashboard — dark mode](screenshots/07-dashboard-dark.png)
+![Tasks — mobile](screenshots/08-tasks-mobile.png)
 
 ## Future improvements
 
