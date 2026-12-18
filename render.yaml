@@ -4,11 +4,15 @@ services:
     runtime: node
     plan: free
     rootDir: .
-    # Installs server + client deps, builds the React app into client/dist,
-    # then Express serves API + static frontend + SPA fallback on one port.
-    buildCommand: npm --prefix server install && npm --prefix client install && npm --prefix client run build
-    startCommand: node server/src/index.js
+    # Installs server + client deps (devDeps included via .npmrc),
+    # builds the React app into client/dist, then Express serves
+    # API + static frontend + SPA fallback on one port.
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm run start
+    # Pin Node 20 (also declared via .nvmrc and package.json engines)
     envVars:
+      - key: NODE_VERSION
+        value: "20"
       - key: NODE_ENV
         value: production
       - key: PORT
