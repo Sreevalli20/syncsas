@@ -4,6 +4,8 @@ services:
     runtime: node
     plan: free
     rootDir: .
+    # Installs server + client deps, builds the React app into client/dist,
+    # then Express serves API + static frontend + SPA fallback on one port.
     buildCommand: npm --prefix server install && npm --prefix client install && npm --prefix client run build
     startCommand: node server/src/index.js
     envVars:
@@ -11,13 +13,20 @@ services:
         value: production
       - key: PORT
         value: 10000
+      # Render auto-generates a cryptographically secure JWT secret.
+      # The backend refuses to start in production without it.
       - key: JWT_SECRET
         generateValue: true
+      # Update this to your actual Render URL after first deploy
+      # (Dashboard → service → Settings → Public URL), e.g. https://syncflow-xxxx.onrender.com
       - key: CLIENT_URL
         value: https://syncflow.onrender.com
       - key: STORAGE_MODE
         value: auto
-      # Optional: add MONGODB_URI (e.g. MongoDB Atlas free tier) to use MongoDB.
-      # Without it, SyncFlow uses its persistent JSON file store.
+      # OPTIONAL but strongly recommended for production: the JSON file store
+      # lives on Render's ephemeral filesystem and is wiped on every deploy.
+      # Create a free MongoDB Atlas cluster, add a database user + network
+      # access (allow 0.0.0.0/0), copy the connection string, then uncomment:
       # - key: MONGODB_URI
       #   sync: false
+      # No AI API key is required — the assistant uses a local mock service.

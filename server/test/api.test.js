@@ -8,7 +8,7 @@ import request from 'supertest';
 // Use a temp dir for the JSON store so tests don't touch real data
 process.env.SYNCFLOW_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'syncflow-test-'));
 process.env.NODE_ENV = 'test';
-process.env.JWT_SECRET = 'test_secret';
+process.env.JWT_SECRET = 'test_secret_' + 'x'.repeat(48); // >=32 chars
 
 const { initDb } = await import('../src/storage/db.js');
 const { createApp } = await import('../src/app.js');
